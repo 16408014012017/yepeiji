@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- SEO_VERIFY_SLOT -->
+<!-- ===== 搜索引擎验证标签粘贴位置 =====
+拿到 Google / 百度的验证 code 后，把下面对应的一行粘贴到本注释下方，
+保存后重新上传到托管平台即可（不用改其他文件）。
+Google：  <meta name="google-site-verification" content="这里填Google给的code">
+百度：    <meta name="baidu-site-verification" content="code-这里填百度给的code">
+也可用文件验证：把平台下载的 baidu_verify_xxx.html / googlexxx.html 直接放进网站根目录。
+====================================== -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具盒子 · 实用在线工具导航</title>
+<meta name="description" content="免费在线工具箱：文本处理、小说创作、格式转换、二维码、AI 写作助手，一个网站全搞定。">
+<link rel="canonical" href="https://yanpjuan.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工具盒子">
+<meta property="og:title" content="工具盒子 · 239 个免费在线工具导航">
+<meta property="og:description" content="免费在线工具箱：文本处理、小说创作、格式转换、二维码、AI 写作助手，一个网站全搞定。">
+<meta property="og:url" content="https://yanpjuan.cn/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yanpjuan.cn/#website","url":"https://yanpjuan.cn/","name":"工具盒子","description":"工具盒子收录 239 个免费在线工具与资源，涵盖文本处理、格式转换、PDF 工具、图片处理、AI 写作、小说创作、设计资源、效率办公等 16 个分类。所有工具在浏览器本地运行，无需注册、无需上传文件，打开即用。","inLanguage":"zh-CN"},{"@type":"Organization","@id":"https://yanpjuan.cn/#org","name":"工具盒子","url":"https://yanpjuan.cn/"}]}</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-nav.css">
+</head>
+<body class="nav-site">
+
+<!-- ============ 顶部横栏 ============ -->
+<header class="nav-topbar">
+  <a class="nav-brand" href="#home">
+    <span class="nav-brand-mark">🧰</span>
+    <b>工具盒子</b><span class="nav-brand-en">TOOLBOX</span>
+  </a>
+  <nav class="nav-toplinks">
+    <a href="#home" class="active" onclick="goCategory('all');return false;">首页</a>
+    <a href="#tools" onclick="goCategory('ai');return false;">AI 导航</a>
+    <a href="#tools" onclick="goCategory('novel');return false;">小说创作</a>
+    <a href="#tools" onclick="goCategory('design');return false;">设计资源</a>
+    <a href="#tools" onclick="goCategory('learn');return false;">学习教程</a>
+    <a href="#tools" onclick="goCategory('office');return false;">办公导航</a>
+  </nav>
+  <div class="nav-top-actions">
+    <button id="authBtn" class="nav-login">
+      <span class="nav-login-ico">👤</span> 登录 / 注册
+    </button>
+    <div id="userChip" class="nav-user hidden">
+      <span class="nav-avatar">👤</span>
+      <span id="userPhone" class="nav-user-phone"></span>
+      <button id="logoutBtn" class="nav-logout" title="退出登录">↗</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-layout">
+
+  <!-- ============ 左侧分类栏 ============ -->
+  <aside class="nav-sidebar" id="navSidebar">
+    <div class="nav-side-head"><span>🧭</span> 分类导航</div>
+    <div class="nav-side-cats" id="categoryBar"></div>
+    <button class="nav-side-collapse" id="sideCollapseBtn">« 收起</button>
+  </aside>
+  <button class="nav-side-expand hidden" id="sideExpandBtn" title="展开分类">☰</button>
+
+  <!-- ============ 主内容 ============ -->
+  <main class="nav-main" id="home">
+
+    <!-- 工具数量条 -->
+    <div class="nav-statbar">
+      <span class="nav-stat-dot"></span>
+      <b id="toolCount">0</b> 个实用工具 · 无需安装 · 打开即用 · 全部免费
+    </div>
+
+    <!-- 数据概览 -->
+    <section class="stats-section" id="statsSection">
+      <div class="stats-head">
+        <div class="stats-title"><span class="stats-live-dot"></span><b>数据概览</b><span class="stats-sub">站点运营实时数据</span></div>
+        <span class="stats-refresh" id="statsRefresh">⟳ 实时更新</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-online">
+          <div class="stat-ico">👥</div>
+          <div class="stat-body"><div class="stat-label">在线人数</div><div class="stat-value" id="statOnline">—</div><div class="stat-foot"><span class="stat-live">● 实时</span></div></div>
+        </div>
+        <div class="stat-card stat-views">
+          <div class="stat-ico">📈</div>
+          <div class="stat-body"><div class="stat-label">累计访问</div><div class="stat-value" id="statViews">—</div><div class="stat-foot">全站累计访问次数</div></div>
+        </div>
+        <div class="stat-card stat-visitors">
+          <div class="stat-ico">🧑‍🤝‍🧑</div>
+          <div class="stat-body"><div class="stat-label">累计访客</div><div class="stat-value" id="statVisitors">—</div><div class="stat-foot">独立访客数</div></div>
+        </div>
+        <div class="stat-card stat-tools">
+          <div class="stat-ico">🧰</div>
+          <div class="stat-body"><div class="stat-label">工具数量</div><div class="stat-value" id="statTools">—</div><div class="stat-foot" id="statToolsFoot">覆盖全部分类</div></div>
+        </div>
+        <div class="stat-card stat-data">
+          <div class="stat-ico">🗂️</div>
+          <div class="stat-body"><div class="stat-label">数据数量</div><div class="stat-value" id="statData">—</div><div class="stat-foot" id="statDataFoot">可查询数据条目</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日概览 -->
+    <div class="nav-today" id="todayBar">
+      <div class="today-date">
+        <div class="today-day" id="todayDay">--</div>
+        <div class="today-meta"><b id="todayMonth">----年 --月</b><span id="todayWeek">星期-</span></div>
+      </div>
+      <div class="today-sep"></div>
+      <div class="today-lunar" id="todayLunar">农历 --</div>
+      <div class="today-quote" id="todayQuote">今天也要元气满满～</div>
+    </div>
+
+    <!-- 常用工具快捷入口 -->
+    <div class="quick-bar" id="quickBar"></div>
+
+    <!-- 搜索 + 标题 -->
+    <div class="nav-panel" id="tools">
+      <div class="nav-panel-head">
+        <div class="nav-panel-title"><span class="hot-ico">🔥</span><span id="sectionTitle">全部工具</span></div>
+        <span id="resultCount" class="nav-count"></span>
+      </div>
+      <div class="nav-search-wrap">
+        <span class="nav-search-ico">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜索工具，例如：二维码、时间戳、小说、AI 写作…" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="nav-grid" id="toolGrid"></div>
+      <div id="emptyState" class="nav-empty hidden">没有找到匹配的工具，换个关键词试试～</div>
+    </div>
+
+    <!-- 分类专区宫格 -->
+    <section class="zone-section" id="zoneSection">
+      <div class="zone-head">
+        <div class="zone-title"><span class="zone-emoji">🗂️</span><h2>分类专区</h2><span class="zone-sub">按分类发现好用的工具与资源</span></div>
+      </div>
+      <div class="zone-grid" id="zoneGrid"></div>
+    </section>
+
+    <!-- 热门推荐 / 最近更新 -->
+    <section class="duo-section">
+      <div class="duo-col">
+        <div class="duo-head"><h2>🔥 热门推荐</h2><span>大家都在用</span></div>
+        <div class="duo-list" id="hotList"></div>
+      </div>
+      <div class="duo-col">
+        <div class="duo-head"><h2>🆕 最近更新</h2><span>新上架工具</span></div>
+        <div class="duo-list" id="newList"></div>
+      </div>
+    </section>
+
+    <!-- 静态工具目录（原始 HTML，搜索引擎可直接读到全部工具名） -->
+    <details class="seo-directory" id="toolDirectory">
+      <summary>📚 全部 239 个在线工具目录（按 16 个分类）</summary>
+      <div class="seo-dir-body">
+        <p>工具盒子收录 239 个免费在线工具与资源，涵盖文本处理、格式转换、PDF 工具、图片处理、AI 写作、小说创作、设计资源、效率办公等 16 个分类。所有工具在浏览器本地运行，无需注册、无需上传文件，打开即用。 完整清单见 <a href="tools.html">全部工具目录页</a>。</p>
+        <div class="seo-dir-cat"><b>文本处理</b><span>字数统计 · 文本去重 · 大小写转换 · 文本查找替换</span></div>
+        <div class="seo-dir-cat"><b>小说创作</b><span>码字统计器 · 人物取名 · 文笔体检 · 大纲管理器 · AI 剧情续写 · AI 人物设定 · AI 故事大纲 · AI 角色对话 · AI 书名简介 · AI 文风润色</span></div>
+        <div class="seo-dir-cat"><b>格式转换</b><span>JSON 格式化 · Base64 编码解码 · URL 编码解码 · 时间戳转换 · 颜色转换</span></div>
+        <div class="seo-dir-cat"><b>生成工具</b><span>随机密码生成 · UUID 生成器 · 二维码生成器</span></div>
+        <div class="seo-dir-cat"><b>计算换算</b><span>BMI 健康计算 · 房贷计算器 · 个人所得税计算 · 长度重量换算</span></div>
+        <div class="seo-dir-cat"><b>图片处理</b><span>图片压缩 · 图片格式转换 · 图片尺寸调整</span></div>
+        <div class="seo-dir-cat"><b>PDF 工具</b><span>照片转 PDF · PPT 转 PDF · PDF 合并 · PDF 拆分 · PDF 转图片</span></div>
+        <div class="seo-dir-cat"><b>音视频</b><span>音频剪辑</span></div>
+        <div class="seo-dir-cat"><b>生活查询</b><span>财政部 · 国家税务总局 · 12366 纳税服务平台 · 增值税发票查验平台 · 会计准则委员会 · 国家企业信用信息公示系统 · 信用中国 · 天眼查 · 税屋 · 巨潮资讯网 · 中国会计网 · 国家统计局 · 国家数据 · 中国裁判文书网 · 国家法律法规数据库 · 中国执行信息公开网 · 中国政府网 · 丁香园 · 用药助手 · 医脉通 · SinoMed 生物医学文献 · PubMed · 中国医院知识总库 · 万方医学网 · ClinicalTrials · 青椒科研 · 东方财富 · 同花顺 · 雪球 · 天天基金 · 集思录 · 中国理财网 · 中证指数 · 中国债券信息网 · 中国人民银行 · 中国证监会 · 12306 铁路购票 · 高德地图 · 百度地图 · 快递100 · 中国天气网 · 老黄历 · 放假安排 · 车牌归属地查询 · 高校查询</span></div>
+        <div class="seo-dir-cat"><b>趣味工具</b><span>手持弹幕 · 格子纸生成 · curl 转代码</span></div>
+        <div class="seo-dir-cat"><b>上网必备</b><span>迷你浏览器 · Gitee 码云 · SegmentFault 思否 · CSDN · 掘金 · V2EX · 开源中国 · InfoQ · 博客园 · MDN Web Docs · W3School · 廖雪峰的官方网站 · LeetCode 力扣 · 牛客网 · Postman · CodeSandbox · Can I Use · Git 官方文档</span></div>
+        <div class="seo-dir-cat"><b>AI 助手</b><span>AI 文案润色 · AI 中英互译 · AI 文案改写 · AI 邮件助手 · AI 文本摘要 · AI 创意灵感 · DeepSeek · 豆包 · 腾讯元宝 · Kimi · 讯飞星火 · 智谱清言 · 通义千问 · 秘塔 AI 搜索</span></div>
+        <div class="seo-dir-cat"><b>设计资源</b><span>站酷 ZCOOL · 花瓣网 · 古田路9号 · UI 中国 · 优设网 · 大作设计 · 即时设计 · Pixso · 创客贴 · Coolors 配色 · Adobe Color · 中国色 · 千图网 · 千库网 · 包图网 · 昵图网 · 我图网 · 觅元素 · 觅知网 · 90设计 · Nippon Colors · Huemint 配色 · UI Colors · Storyset 插画 · Blush 插画 · 3D Icons · Mockup World · MasterGo · 墨刀 · 蓝湖 · 虎课网 · 涂鸦王国 · 米画师 · 优设导航 · 设计竞赛网 · Adobe 全家桶资源 · Unsplash 高清图库 · Pexels 素材库 · Pixabay 素材站 · 阿里图标库 · Canva 可画 · 稿定设计 · ColorHunt 配色 · unDraw 插画</span></div>
+        <div class="seo-dir-cat"><b>字体图标</b><span>字由 · 猫啃网 · Iconify · Lucide 图标 · SVG Repo · 求字体网 · 100font · 字魂网 · 字体天下 · Font Awesome · IconPark 图标 · 思源黑体字体 · 得意黑字体</span></div>
+        <div class="seo-dir-cat"><b>学习教育</b><span>慕课网 · 中国知网 CNKI · 万方数据 · 维普 · NoteExpress · Zotero · 国家哲学社会科学文献中心 · 读秀 · 谷歌学术 · 中国大学 MOOC · 中小学智慧教育 · 菜鸟教程 · 哔哩哔哩 · 国家数字图书馆</span></div>
+        <div class="seo-dir-cat"><b>效率办公</b><span>今日热榜 · 百度指数 · 巨量算数 · 360 趋势 · 新榜 · 新榜有数 · 千瓜数据 · 飞瓜数据 · 蝉妈妈 · 清博指数 · 5118 · 艾瑞咨询 · QuestMobile · 135 编辑器 · 秀米 XIUMI · 壹伴 · 微小宝 · 草料二维码 · 易撰 · 微信公众平台 · 抖音创作者中心 · 小红书创作服务平台 · 剪映 · 淘宝生意参谋 · 千牛 · 1688 货源 · 京东商智 · 拼多多商家后台 · 灰豚数据 · 阿里指数 · 问卷星 · 腾讯问卷 · 金数据 · 麦客 CRM · 金山文档 · 石墨文档 · 飞书 · 语雀 · Notion · 企业微信 · 有赞 · 微盟 · 知识星球 · 小鹅通 · Photopea 网页PS · TinyPNG 压缩 · Remove.bg 抠图 · 腾讯文档 · ProcessOn · 文叔叔传文件 · 123APPS · GitHub · Stack Overflow</span></div>
+      </div>
+    </details>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <p>🧰 工具盒子 · 让每一天的琐碎工作变简单</p>
+      <p class="footer-sub">所有数据处理均在您的浏览器本地完成，安全可靠。</p>
+    </footer>
+  </main>
+</div>
+
+<!-- ============ 工具弹窗（保持原样） ============ -->
+<div id="toolModal" class="modal hidden">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-dialog tool-dialog">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span id="toolModalIcon" class="modal-icon"></span>
+        <div>
+          <h3 id="toolModalTitle">工具</h3>
+          <p id="toolModalDesc"></p>
+        </div>
+      </div>
+      <button class="icon-btn close-btn" data-close="1">✕</button>
+    </div>
+    <div id="toolModalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- 登录弹窗 -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-dialog auth-dialog">
+    <button class="icon-btn close-btn auth-close" data-close="1">✕</button>
+    <div class="auth-box">
+      <div class="auth-logo">🧰</div>
+      <h3>登录工具盒子</h3>
+      <p>登录后可使用 AI 助手并解锁会员功能</p>
+      <div class="form-group">
+        <label>手机号</label>
+        <input id="phoneInput" type="tel" placeholder="请输入 11 位手机号" maxlength="11">
+        <div id="phoneError" class="field-error"></div>
+      </div>
+      <div class="form-group">
+        <label>验证码</label>
+        <div class="code-row">
+          <input id="codeInput" type="text" placeholder="6 位验证码" maxlength="6" inputmode="numeric">
+          <button id="sendCodeBtn" class="btn btn-outline">获取验证码</button>
+        </div>
+      </div>
+      <div id="authError" class="form-error"></div>
+      <button id="loginBtn" class="btn btn-primary btn-block">登录 / 注册</button>
+      <p class="auth-tip">新用户首次验证即自动注册，无需密码</p>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="vendor-qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.1/lunar.min.js"></script>
+<script src="lib-check.js"></script>
+<script src="app.js"></script>
+<script src="tools.js"></script>
+<script src="tools-extra.js"></script>
+<script src="tools-pdf.js"></script>
+<script src="tools-pdf2.js"></script>
+<script src="tools-image.js"></script>
+<script src="universities-data.js"></script>
+<script src="tools-life.js"></script>
+<script src="tools-misc.js"></script>
+<script src="tools-audio.js"></script>
+<script src="tools-resources.js"></script>
+<script src="tools-design.js"></script>
+<script src="tools-design2.js"></script>
+<script src="tools-browser.js"></script>
+<script src="tools-industry.js"></script>
+<script src="tools-novel.js"></script>
+<script src="home-sections.js"></script>
+<script src="site-stats.js"></script>
+</body>
+</html>
